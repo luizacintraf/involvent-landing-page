@@ -796,6 +796,11 @@ section {
   color: #333;
 }
 
+.class-grupo .class-type-badge {
+  background: linear-gradient(135deg, #00B4D8, #0077B6);
+  color: white;
+}
+
 /* Teachers */
 .teachers-grid {
   display: grid;

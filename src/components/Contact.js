@@ -165,7 +165,7 @@ const Contact = ({ onTrialClick }) => {
           <div className="contact-info">
             <div className="contact-item">
               <h3>📍 Endereço</h3>
-              <p>Rua das Flores, 123<br />Centro - Campinas/SP</p>
+              <p>Rua Dr Antônio Castro Prado 135<br />Taquaral - Campinas/SP</p>
             </div>
             
             <div className="contact-item">
