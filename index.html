@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Involvent - Escola de Dança | Aprenda a dançar do zero</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Meta tags para SEO -->
+    <meta name="description" content="Aprenda a dançar do zero na Involvent! Escola de dança em Campinas com aulas de forró, hip hop, samba, bolero e muito mais. Método simples e divertido para iniciantes.">
+    <meta name="keywords" content="escola de dança, dança, forró, hip hop, samba, bolero, sertanejo, vanera, zouk, Campinas, São Paulo, aula de dança, aprender a dançar">
+    <meta name="author" content="Involvent - Escola de Dança">
+    <meta property="og:title" content="Involvent - Escola de Dança | Aprenda a dançar do zero">
+    <meta property="og:description" content="Aprenda a dançar de forma simples e divertida na Involvent. Transforme seus dias com aulas de dança em Campinas.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.involvent.com.br/">
+    <meta property="og:image" content="https://www.involvent.com.br/wp-content/uploads/2023/12/logos-01.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://www.involvent.com.br/wp-content/uploads/2023/12/logos-01.png">
+    <link rel="apple-touch-icon" href="https://www.involvent.com.br/wp-content/uploads/2023/12/logos-01.png">
+    
+    <!-- CSS será carregado pelo React -->
+    <link rel="stylesheet" href="bundle.css">
+</head>
+<body>
+    <div id="root"></div>
+    
+    <!-- Scripts do Google Apps Script -->
+    <script src="https://apis.google.com/js/api.js"></script>
+    <script src="https://accounts.google.com/gsi/client"></script>
+    
+    <!-- Bundle do React -->
+    <script src="bundle.js"></script>
+</body>
+</html>
+
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header e Navegação */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar {
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-logo h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #3498db;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #3498db;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 20px 60px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dance-animation {
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+
+        .dance-animation i {
+            position: absolute;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.8);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .dance-animation i:nth-child(1) {
+            top: 20%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .dance-animation i:nth-child(2) {
+            top: 60%;
+            right: 20%;
+            animation-delay: 1s;
+        }
+
+        .dance-animation i:nth-child(3) {
+            bottom: 20%;
+            left: 50%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            text-align: center;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .benefit-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .benefit-card h3 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .benefit-card ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .benefit-card li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .benefit-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #3498db;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .about-text ul {
+            list-style: none;
+        }
+
+        .about-text li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .about-text i {
+            color: #27ae60;
+        }
+
+        .about-link {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .about-link .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Classes Section */
+        .classes {
+            padding: 80px 0;
+        }
+
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .class-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .class-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .class-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .class-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .class-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .class-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .class-card ul {
+            list-style: none;
+        }
+
+        .class-card li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #666;
+        }
+
+        .class-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        /* Teachers Section */
+        .teachers {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .teacher-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .teacher-photo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #3498db, #9b59b6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .teacher-photo i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .teacher-card h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .teacher-specialty {
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .teacher-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 4rem;
+            color: #3498db;
+            opacity: 0.3;
+        }
+
+        .testimonial-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-content p {
+            color: #666;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .testimonial-author h4 {
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-author p {
+            color: #3498db;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            color: #333;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #3498db;
+            margin-top: 0.25rem;
+        }
+
+        .contact-item h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .contact-form h3 {
+            color: #333;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .footer-logo h3 {
+            color: #3498db;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #3498db;
+        }
+
+        .footer-section p {
+            color: #bdc3c7;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #3498db;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #3498db;
+            color: white;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 100px 20px 60px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .classes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .teachers-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .class-card,
+            .teacher-card,
+            .testimonial-card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Animações de entrada */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Scroll suave para links internos */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Estilo para elementos ativos no menu */
+        .nav-menu a.active {
+            color: #3498db;
+        }
+
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        /* Botão Scroll to Top */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .scroll-to-top:hover {
+            background: #2980b9;
+            transform: scale(1.1);
+        }
+
+        /* Notificações */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            max-width: 300px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .notification-message {
+            flex: 1;
+            margin-right: 15px;
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0;
+            margin: 0;
+        }
+
+        .notification-close:hover {
+            opacity: 0.8;
+        }
+
+        .notification-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .notification-error {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .notification-info {
+            background: #3498db;
+            color: white;
+        }
+
+        /* Responsividade para botão scroll-to-top */
+        @media (max-width: 768px) {
+            .scroll-to-top {
+                width: 45px;
+                height: 45px;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+
+        /* Touch device hover effects */
+        .touch-device .class-card:hover,
+        .touch-device .teacher-card:hover,
+        .touch-device .testimonial-card:hover,
+        .touch-device .benefit-card:hover {
+            transform: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="https://www.involvent.com.br/wp-content/uploads/2023/12/logos-01.png" alt="Involvent - Escola de Dança" />
+                    <h2>Involvent</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#benefits">Benefícios</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#classes">Aulas</a></li>
+                    <li><a href="#teachers">Professores</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Aprenda a dançar do zero e transforme seus dias</h1>
+            <p>Na Involvent você aprende a dançar de forma simples e divertida, enquanto se exercita, faz novas amizades e vive momentos únicos.</p>
+            <div class="hero-buttons">
+                <a href="#classes" class="btn btn-primary">Conheça Nossas Aulas</a>
+                <a href="#contact" class="btn btn-secondary">Agende uma Aula Experimental</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="dance-animation">
+                <i class="fas fa-music"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2>Benefícios da Dança</h2>
+                <p>Descubra como a dança pode transformar sua vida</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Aprenda de forma fácil e divertida</h3>
+                    <ul>
+                        <li>Método simples para iniciantes, mesmo sem experiência</li>
+                        <li>Aulas práticas e dinâmicas para aprender dançando</li>
+                        <li>Professores experientes e atenciosos</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Evolua no seu ritmo</h3>
+                    <ul>
+                        <li>Do zero ao nível avançado, sem pressão</li>
+                        <li>Ambiente acolhedor, sem julgamentos</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h3>Mais confiança e autoestima</h3>
+                    <ul>
+                        <li>Perca a vergonha e dance em qualquer lugar</li>
+                        <li>Aumente sua autoconfiança e se sinta bem</li>
+                        <li>Ative sua criatividade e liberdade de expressão</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Bem-estar físico e mental</h3>
+                    <ul>
+                        <li>Reduz estresse e ansiedade</li>
+                        <li>Exercício divertido que melhora saúde e humor</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Conexões e experiências únicas</h3>
+                    <ul>
+                        <li>Faça novas amizades e socialize</li>
+                        <li>Fortaleça relacionamentos com momentos especiais</li>
+                        <li>Participe de bailes, festas e eventos temáticos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sobre a Involvent</h2>
+                <p>Transformando vidas através da dança desde 2017</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Nossa História</h3>
+                    <p>Imagine-se dançando com confiança, sem medo, sentindo a música e se divertindo como nunca antes. É isso que a Involvent oferece desde 2017: um espaço para transformar vidas através da dança. Nosso nome significa envolvimento e essa é a nossa essência: envolver você com movimento, energia e novas conexões.</p>
+                    
+                    <p>Aqui, não importa se você nunca dançou ou se já tem experiência, nós criamos um ambiente acolhedor, divertido e cheio de oportunidades para você evoluir no seu ritmo. Já ajudamos mais de 5.000 pessoas a vencer a timidez, aliviar o estresse, se conectar com novas amizades e redescobrir a alegria de viver através da dança.</p>
+                    
+                    <p>Quando você entra na Involvent, não está entrando apenas em uma escola de dança. Está entrando em uma comunidade, em uma família que vai te acolher, te incentivar e comemorar cada conquista com você.</p>
+                    
+                    <h3>Nossa Estrutura</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Salas climatizadas e espaço confortável</li>
+                        <li><i class="fas fa-check"></i> Professores apaixonados e especialistas no ensino</li>
+                        <li><i class="fas fa-check"></i> Bailes, workshops e eventos para você praticar e se divertir</li>
+                        <li><i class="fas fa-check"></i> Clube de benefícios, parcerias com empresas, cashback e localização privilegiada</li>
+                    </ul>
+                    
+                    <div class="about-link">
+                        <a href="https://www.involvent.com.br/" target="_blank" class="btn btn-secondary">
+                            <i class="fas fa-external-link-alt"></i> Saiba mais sobre a Involvent
+                        </a>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <h3>5.000+</h3>
+                        <p>Pessoas Ajudadas</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>7+</h3>
+                        <p>Anos de Experiência</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10+</h3>
+                        <p>Modalidades de Dança</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <p>Ambiente Acolhedor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section id="classes" class="classes">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossas Aulas</h2>
+                <p>Descubra o estilo que mais combina com você</p>
+            </div>
+            <div class="classes-grid">
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-ballet-shoes"></i>
+                    </div>
+                    <h3>Ballet Clássico</h3>
+                    <p>Fundamentos técnicos, postura e graça. Ideal para todas as idades, desde iniciantes até avançados.</p>
+                    <ul>
+                        <li>Turmas por faixa etária</li>
+                        <li>Preparação para exames</li>
+                        <li>Apresentações anuais</li>
+                    </ul>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Jazz Dance</h3>
+                    <p>Energia, ritmo e expressão. Aulas dinâmicas que combinam técnica e estilo contemporâneo.</p>
+                    <ul>
+                        <li>Coreografias modernas</li>
+                        <li>Desenvolvimento rítmico</li>
+                        <li>Expressão corporal</li>
+                    </ul>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Hip Hop</h3>
+                    <p>Street dance com atitude! Aulas que trabalham coordenação, ritmo e estilo urbano.</p>
+                    <ul>
+                        <li>Movimentos urbanos</li>
+                        <li>Freestyle e improvisação</li>
+                        <li>Cultura hip hop</li>
+                    </ul>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Dança Infantil</h3>
+                    <p>Desenvolvimento motor e criativo através de jogos, música e movimento para crianças de 3 a 8 anos.</p>
+                    <ul>
+                        <li>Atividades lúdicas</li>
+                        <li>Desenvolvimento motor</li>
+                        <li>Socialização</li>
+                    </ul>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Dança de Salão</h3>
+                    <p>Elegância e socialização. Aprenda samba, forró, bolero e outros ritmos brasileiros e internacionais.</p>
+                    <ul>
+                        <li>Ritmos brasileiros</li>
+                        <li>Danças internacionais</li>
+                        <li>Aulas em casal</li>
+                    </ul>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Contemporâneo</h3>
+                    <p>Expressão artística livre e criativa. Aulas que exploram a dança como forma de arte e comunicação.</p>
+                    <ul>
+                        <li>Improvisação</li>
+                        <li>Composição coreográfica</li>
+                        <li>Expressão artística</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachers Section -->
+    <section id="teachers" class="teachers">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos Professores</h2>
+                <p>Conheça a equipe de profissionais que fazem a diferença</p>
+            </div>
+            <div class="teachers-grid">
+                <div class="teacher-card">
+                    <div class="teacher-photo">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>Ana Silva</h3>
+                    <p class="teacher-specialty">Ballet Clássico</p>
+                    <p>Formada pela Escola de Dança do Teatro Municipal, com mais de 10 anos de experiência em ensino.</p>
+                </div>
+                
+                <div class="teacher-card">
+                    <div class="teacher-photo">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>Carlos Santos</h3>
+                    <p class="teacher-specialty">Hip Hop & Jazz</p>
+                    <p>Coreógrafo premiado com experiência internacional, especialista em danças urbanas.</p>
+                </div>
+                
+                <div class="teacher-card">
+                    <div class="teacher-photo">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>Mariana Costa</h3>
+                    <p class="teacher-specialty">Dança Infantil</p>
+                    <p>Pedagoga especializada em dança para crianças, com formação em psicomotricidade.</p>
+                </div>
+                
+                <div class="teacher-card">
+                    <div class="teacher-photo">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>Roberto Lima</h3>
+                    <p class="teacher-specialty">Dança de Salão</p>
+                    <p>Campeão brasileiro de dança de salão e instrutor com mais de 15 anos de experiência.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>O Que Nossos Alunos Dizem</h2>
+                <p>Histórias reais de transformação através da dança</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"A Involvente mudou minha vida! Comecei tímida e hoje me sinto confiante para dançar em qualquer lugar."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <h4>Juliana Mendes</h4>
+                        <p>Aluna há 3 anos</p>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Meus filhos adoram as aulas de dança infantil. Os professores são carinhosos e as atividades são super divertidas!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <h4>Patrícia Oliveira</h4>
+                        <p>Mãe de alunos</p>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"A equipe da Involvente é incrível! Aprendi muito mais que passos de dança, aprendi sobre superação e dedicação."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <h4>Lucas Ferreira</h4>
+                        <p>Aluno há 5 anos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Entre em Contato</h2>
+                <p>Vamos conversar sobre como a dança pode transformar sua vida</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Informações de Contato</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Endereço</h4>
+                            <p>Rua das Flores, 123 - Centro<br>São Paulo, SP - 01234-567</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Telefone</h4>
+                            <p>(11) 99999-9999</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>E-mail</h4>
+                            <p>contato@involvente.com.br</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horário de Funcionamento</h4>
+                            <p>Segunda a Sexta: 8h às 22h<br>Sábado: 9h às 18h</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Envie uma Mensagem</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Seu nome" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Seu e-mail" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" name="phone" placeholder="Seu telefone">
+                        </div>
+                        <div class="form-group">
+                            <select id="interest" name="interest" required>
+                                <option value="">Selecione seu interesse</option>
+                                <option value="ballet">Ballet Clássico</option>
+                                <option value="jazz">Jazz Dance</option>
+                                <option value="hiphop">Hip Hop</option>
+                                <option value="infantil">Dança Infantil</option>
+                                <option value="salao">Dança de Salão</option>
+                                <option value="contemporaneo">Contemporâneo</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder="Sua mensagem" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="https://www.involvent.com.br/wp-content/uploads/2023/12/logos-01.png" alt="Involvent - Escola de Dança" />
+                        <h3>Involvent</h3>
+                    </div>
+                    <p>Transformando vidas através da dança desde 2017.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#about">Sobre</a></li>
+                        <li><a href="#classes">Aulas</a></li>
+                        <li><a href="#teachers">Professores</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Horários</h4>
+                    <p>Segunda a Sexta: 8h às 22h<br>
+                    Sábado: 9h às 18h<br>
+                    Domingo: Fechado</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>Rua das Flores, 123 - Centro<br>
+                    São Paulo, SP<br>
+                    (11) 99999-9999</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Involvent - Escola de Dança. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Integrado -->
+    <script>
+        // Menu mobile toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+
+            // Toggle menu mobile
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            // Fechar menu ao clicar em um link
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // Header scroll effect
+            const header = document.querySelector('.header');
+            let lastScroll = 0;
+
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+                
+                if (currentScroll <= 0) {
+                    header.classList.remove('scroll-up');
+                    return;
+                }
+                
+                if (currentScroll > lastScroll && !header.classList.contains('scroll-down')) {
+                    header.classList.remove('scroll-up');
+                    header.classList.add('scroll-down');
+                } else if (currentScroll < lastScroll && header.classList.contains('scroll-down')) {
+                    header.classList.remove('scroll-down');
+                    header.classList.add('scroll-up');
+                }
+                lastScroll = currentScroll;
+            });
+
+            // Smooth scroll para links internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Ativar link do menu baseado na seção visível
+            const sections = document.querySelectorAll('section[id]');
+            const navItems = document.querySelectorAll('.nav-menu a');
+
+            function updateActiveNavItem() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (window.pageYOffset >= sectionTop - 200) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href') === `#${current}`) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveNavItem);
+
+            // Animações de entrada com Intersection Observer
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-up');
+                    }
+                });
+            }, observerOptions);
+
+            // Observar elementos para animação
+            const animateElements = document.querySelectorAll('.class-card, .teacher-card, .testimonial-card, .stat-item, .benefit-card');
+            animateElements.forEach(el => observer.observe(el));
+
+            // Contador animado para estatísticas
+            function animateCounters() {
+                const counters = document.querySelectorAll('.stat-item h3');
+                const speed = 200;
+
+                counters.forEach(counter => {
+                    const updateCount = () => {
+                        const target = +counter.getAttribute('data-target') || parseInt(counter.textContent);
+                        const count = +counter.textContent.replace(/\D/g, '');
+                        const increment = target / speed;
+
+                        if (count < target) {
+                            counter.textContent = Math.ceil(count + increment) + '+';
+                            setTimeout(updateCount, 1);
+                        } else {
+                            counter.textContent = target + '+';
+                        }
+                    };
+
+                    // Adicionar data-target se não existir
+                    if (!counter.getAttribute('data-target')) {
+                        const currentText = counter.textContent;
+                        const number = parseInt(currentText);
+                        if (!isNaN(number)) {
+                            counter.setAttribute('data-target', number);
+                            counter.textContent = '0';
+                        }
+                    }
+
+                    updateCount();
+                });
+            }
+
+            // Iniciar contadores quando a seção estiver visível
+            const aboutSection = document.querySelector('#about');
+            if (aboutSection) {
+                const aboutObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            animateCounters();
+                            aboutObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                aboutObserver.observe(aboutSection);
+            }
+
+            // Efeito parallax suave no hero
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const hero = document.querySelector('.hero');
+                if (hero) {
+                    const rate = scrolled * -0.5;
+                    hero.style.transform = `translateY(${rate}px)`;
+                }
+            });
+
+            // Adicionar classe para dispositivos touch
+            if ('ontouchstart' in window || navigator.maxTouchPoints) {
+                document.body.classList.add('touch-device');
+            }
+
+            // Scroll to top button
+            const scrollToTopBtn = document.createElement('button');
+            scrollToTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+            scrollToTopBtn.className = 'scroll-to-top';
+            scrollToTopBtn.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                background: #3498db;
+                color: white;
+                border: none;
+                border-radius: 50%;
+                cursor: pointer;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                z-index: 1000;
+                box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+            `;
+
+            document.body.appendChild(scrollToTopBtn);
+
+            // Mostrar/ocultar botão scroll to top
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.style.opacity = '1';
+                    scrollToTopBtn.style.visibility = 'visible';
+                } else {
+                    scrollToTopBtn.style.opacity = '0';
+                    scrollToTopBtn.style.visibility = 'hidden';
+                }
+            });
+
+            // Funcionalidade do botão scroll to top
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Hover effects para cards
+            const cards = document.querySelectorAll('.class-card, .teacher-card, .testimonial-card, .benefit-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Adicionar efeito de digitação no título principal
+            function typeWriter(element, text, speed = 100) {
+                let i = 0;
+                element.innerHTML = '';
+                
+                function type() {
+                    if (i < text.length) {
+                        element.innerHTML += text.charAt(i);
+                        i++;
+                        setTimeout(type, speed);
+                    }
+                }
+                
+                type();
+            }
+
+            // Iniciar efeito de digitação quando a página carregar
+            const heroTitle = document.querySelector('.hero h1');
+            if (heroTitle) {
+                const originalText = heroTitle.textContent;
+                setTimeout(() => {
+                    typeWriter(heroTitle, originalText, 80);
+                }, 500);
+            }
+        });
+
+        // Função para enviar formulário via Google Apps Script
+        function submitFormToAppsScript(formData) {
+            return new Promise((resolve, reject) => {
+                google.script.run
+                    .withSuccessHandler(result => {
+                        console.log('Formulário enviado com sucesso:', result);
+                        resolve(result);
+                    })
+                    .withFailureHandler(error => {
+                        console.error('Erro ao enviar formulário:', error);
+                        reject(error);
+                    })
+                    .saveContactForm(formData);
+            });
+        }
+
+        // Atualizar função de envio do formulário
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const submitBtn = this.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+                    
+                    // Coletar dados do formulário
+                    const formData = {
+                        name: document.getElementById('name').value.trim(),
+                        email: document.getElementById('email').value.trim(),
+                        phone: document.getElementById('phone').value.trim(),
+                        interest: document.getElementById('interest').value,
+                        message: document.getElementById('message').value.trim()
+                    };
+                    
+                    // Validação básica
+                    if (!formData.name || !formData.email || !formData.message) {
+                        showNotification('Por favor, preencha todos os campos obrigatórios.', 'error');
+                        return;
+                    }
+                    
+                    // Validação de e-mail
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(formData.email)) {
+                        showNotification('Por favor, insira um e-mail válido.', 'error');
+                        return;
+                    }
+                    
+                    try {
+                        submitBtn.textContent = 'Enviando...';
+                        submitBtn.disabled = true;
+                        
+                        // Enviar via Google Apps Script
+                        const result = await submitFormToAppsScript(formData);
+                        
+                        if (result.success) {
+                            showNotification(result.message, 'success');
+                            contactForm.reset();
+                        } else {
+                            showNotification(result.message || 'Erro ao enviar mensagem.', 'error');
+                        }
+                        
+                    } catch (error) {
+                        console.error('Erro:', error);
+                        showNotification('Erro ao enviar mensagem. Tente novamente mais tarde.', 'error');
+                    } finally {
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                    }
+                });
+            }
+        });
+
+        // Função para mostrar notificações
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close">&times;</button>
+                </div>
+            `;
+            
+            // Estilos da notificação
+            const bgColor = type === 'success' ? '#27ae60' : 
+                           type === 'error' ? '#e74c3c' : '#3498db';
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${bgColor};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 10000;
+                transform: translateX(400px);
+                transition: transform 0.3s ease;
+                max-width: 300px;
+                font-family: 'Poppins', sans-serif;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animar entrada
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Botão fechar
+            const closeBtn = notification.querySelector('.notification-close');
+            closeBtn.addEventListener('click', () => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            });
+            
+            // Auto-remover após 5 segundos
+            setTimeout(() => {
+                if (document.body.contains(notification)) {
+                    notification.style.transform = 'translateX(400px)';
+                    setTimeout(() => {
+                        if (document.body.contains(notification)) {
+                            document.body.removeChild(notification);
+                        }
+                    }, 300);
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

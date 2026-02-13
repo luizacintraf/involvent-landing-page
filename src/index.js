@@ -1,19 +1,19 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import './styles.css';
 
-// Garantir que o elemento root existe
-const rootElement = document.getElementById('root');
-if (!rootElement) {
-  const root = document.createElement('div');
-  root.id = 'root';
-  document.body.appendChild(root);
+// Aguardar o DOM estar pronto
+function initApp() {
+  const rootElement = document.getElementById('root');
+  if (rootElement) {
+    const root = ReactDOM.createRoot(rootElement);
+    root.render(<App />);
+  }
 }
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-); 
+// Verificar se o DOM já está carregado
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}

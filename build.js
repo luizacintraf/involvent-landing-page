@@ -1,10 +1,6 @@
 import esbuild from "esbuild";
 import fs from 'fs';
 import { exec } from "child_process";
-import { globSync } from 'glob';
-import postcss from 'postcss';
-import tailwindcss from 'tailwindcss';
-import autoprefixer from 'autoprefixer';
 
 const AUTO_FOCUS_ENABLED = false;
 
@@ -85,30 +81,30 @@ const openOrRefresh = () => {
  */
 const buildClient = async () => {
     const htmlTemplate = (js, css) => `<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Google Apps Script React App</title>
-        <style>${css}</style>
-    </head>
-    <body>
-        <div id="root"></div>
-        <script>${js}</script>
-    </body>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Involvent - Escola de Dança</title>
+    <meta name="description" content="A sua melhor chance para aprender a dançar! Forró, hip hop, samba de gafieira, bolero, sertanejo universitário, vanera paulista, zouk e muito mais!">
+    <meta name="keywords" content="escola de dança, forró, hip hop, samba de gafieira, bolero, sertanejo, zouk, aula experimental, Involvent">
+    <meta property="og:title" content="Involvent - Escola de Dança">
+    <meta property="og:description" content="A sua melhor chance para aprender a dançar! Do iniciante ao avançado com profissionais de qualidade.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>${css}</style>
+</head>
+<body>
+    <div id="root"></div>
+    <script>${js}</script>
+</body>
 </html>`
 
-    // Process CSS with PostCSS (Tailwind)
-    const processCss = async () => {
-        const css = fs.readFileSync('./src/styles.css', 'utf8');
-        const result = await postcss([
-            tailwindcss,
-            autoprefixer,
-        ]).process(css, {
-            from: './src/styles.css',
-            to: './dist/styles.css'
-        });
-        return result.css;
+    // Read CSS file directly
+    const processCss = () => {
+        return fs.readFileSync('./src/styles.css', 'utf8');
     };
 
     return esbuild
@@ -116,7 +112,7 @@ const buildClient = async () => {
             entryPoints: ["src/index.js"],
             outfile: "dist/bundle.js",
             bundle: true,
-            minify: true,
+            minify: false,
             sourcemap: false,
             format: 'iife',
             target: ['es2015'],
@@ -127,21 +123,27 @@ const buildClient = async () => {
                 '.jpg': 'dataurl',
                 '.jpeg': 'dataurl',
                 '.gif': 'dataurl',
-                '.svg': 'dataurl',
-                '.css': 'css'
-            },
-            assetNames: 'assets/[name]-[hash]',
-            publicPath: '/assets/'
+                '.svg': 'dataurl'
+            }
         })
-        .then(async () => {
+        .then(() => {
             const js = fs.readFileSync("./dist/bundle.js", { encoding: "utf-8" });
-            const css = await processCss();
+            const css = processCss();
             fs.writeFileSync("./dist/index.html", htmlTemplate(js, css));
+            
+            // Copiar outros arquivos
             fs.copyFileSync("./Code.gs", "./dist/Code.gs");
-            fs.copyFileSync("./dist/appsscript.json", "./dist/appsscript.json");
+            fs.copyFileSync("./appsscript.json", "./dist/appsscript.json");
+            
+            // Copiar pasta assets
+            if (fs.existsSync("./assets")) {
+                fs.cpSync("./assets", "./dist/assets", { recursive: true });
+            }
         })
         .then(() => {
             fs.rmSync("./dist/bundle.js");
+        })
+        .then(() => {
             console.log("✅ Build complete!")
         })
         .catch((error) => {
